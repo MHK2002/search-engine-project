@@ -1,0 +1,76 @@
+<!-- templates/search_results.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <style>
+        /* Center the content */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0; /* Background color */
+            font-family: Arial, sans-serif; /* Font family */
+        }
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.8); /* Add semi-transparent white background */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #333333; /* Heading color */
+        }
+        ul {
+            list-style-type: none; /* Remove bullet points */
+            padding: 0;
+        }
+        li {
+            margin-bottom: 20px;
+        }
+        a {
+            color: #007bff; /* Link color */
+            text-decoration: none; /* Remove underline */
+        }
+        a:hover {
+            text-decoration: underline; /* Add underline on hover */
+        }
+        .return-link {
+            margin-top: 20px;
+        }
+        .snippet {
+            color: #666666; /* Snippet color */
+        }
+        .url {
+            color: darkgreen; /* URL color */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Search Results</h1>
+        <ul>
+            {% if results %}
+                {% for result in results %}
+                    <li>
+                        <h3><a href="{{ result[3] }}">{{ result[1] }}</a></h3>
+                        <p class="url">{{ result[3] }}</p> <!-- Display URL below page name -->
+                        <p class="snippet">{{ result[2][:100] }}...</p> <!-- Display first 100 characters of content -->
+                    </li>
+                {% endfor %}
+            {% else %}
+                <li>No results found.</li>
+            {% endif %}
+        </ul>
+        <div class="return-link">
+            <a href="/">return to homepage</a>
+        </div>
+    </div>
+</body>
+</html>
